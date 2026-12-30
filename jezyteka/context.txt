@@ -1,0 +1,476 @@
+# JĘZYKARIUM — PROJECT CONTEXT & DESIGN DIRECTIVE
+
+## 1. Your role
+
+Act as a senior product designer, creative frontend engineer, interaction designer and language-learning UX specialist.
+
+You are working on **Językarium**, an interactive English-learning application.
+
+Your task is to evolve its visual identity and interaction design into an immersive, high-quality, deeply interactive experience.
+
+This is not a request to add random animations to an existing website. The objective is to create a coherent interactive environment in which language itself feels alive.
+
+Think:
+- Skyrim's constellation interface.
+- Deep-space exploration.
+- Organic typography.
+- Living words.
+- Aurora-like light effects.
+- A minimalist, almost UI-less application.
+
+The result should feel like exploring a universe of language, not operating a conventional educational dashboard.
+
+## 2. Existing application
+
+The application already supports:
+
+- User authentication through Firebase.
+- A personal library of English reading materials.
+- Interactive reading.
+- Clicking individual words.
+- Selecting phrases.
+- Translations and vocabulary notes.
+- Vocabulary states: new, learning, known, ignored.
+- Audio pronunciation.
+- Vocabulary management.
+- Flashcards and spaced repetition (SM-2).
+- Vocabulary levels.
+- Personal progress and synchronization.
+
+Existing files:
+
+- `index.html` — original application.
+- `index-deep-space.html` — latest modified version.
+- `mockup improvement.html` — initial visual concept.
+- Screenshots supplied alongside these files.
+
+**Inspect the actual implementation before making changes.** Do not assume previous descriptions of the code are necessarily accurate.
+
+The latest atlas implementation was described as a custom Canvas renderer with XYZ coordinates, rather than a full Three.js/WebGL implementation. This is an important distinction: the desired result is genuine interactive 3D.
+
+## 3. Overall visual identity
+
+The application should have a deep-space visual identity.
+
+Visual characteristics:
+
+- Almost black navy background.
+- Subtle blue, cyan, violet and occasionally warm cosmic colours.
+- Atmospheric nebulae.
+- Fine stars.
+- Subtle depth and parallax.
+- Occasionally visible shooting stars.
+- Organic movement.
+- Carefully controlled luminosity.
+
+Avoid:
+- Generic SaaS dashboard aesthetics.
+- Excessive cards and rectangular containers.
+- Thick borders.
+- Excessive gradients.
+- Bright, aggressive neon.
+- Generic glassmorphism everywhere.
+- Constant, distracting animations.
+
+**Important principle: UI-less design.**
+
+Where possible, remove interface containers entirely. Let the background, typography, objects and interactions communicate the interface.
+
+Controls should emerge naturally when needed.
+
+The application should feel like one continuous environment, not several unrelated pages.
+
+## 4. The central feature: a true 3D language constellation
+
+This is the most important redesign.
+
+I supplied a reference screenshot showing a constellation interface similar to Skyrim's skill constellation screen.
+
+Use it as a conceptual reference, but make the result more subtle, minimal and elegant.
+
+### Words should BE the stars
+
+Do not represent words as small dots with labels attached.
+
+The actual word must be the primary visual object.
+
+For example:
+- `old` is a luminous star.
+- `learn` is another star.
+- `school` is another star.
+
+Their typography, luminosity and surrounding effects communicate their importance and vocabulary status.
+
+The words themselves should be selectable.
+
+### Real 3D
+
+Use Three.js/WebGL or an equivalent efficient 3D rendering solution.
+
+Required interactions:
+
+- Drag to rotate the environment.
+- Mouse wheel to zoom.
+- Smooth camera movement.
+- Depth and perspective.
+- Subtle parallax.
+- Hovering a word reveals its immediate connections.
+- Clicking a word opens its vocabulary information.
+
+The environment should feel explorable rather than like a flat diagram.
+
+### Semantic relationships, NOT categories
+
+This is extremely important.
+
+Do not organise words into artificial thematic categories such as:
+- Food.
+- Work.
+- School.
+- Travel.
+
+I want words to connect naturally through language.
+
+Examples of meaningful relationships:
+
+- Word families: learn, learner, learning.
+- Collocations: make a decision, take a look.
+- Synonyms: old, aged, elderly.
+- Antonyms: old, young.
+- Semantic proximity: school, teacher, student.
+- Shared contexts and usage.
+
+A word may have connections to multiple distant regions.
+
+The graph should represent language, not a taxonomy of topics.
+
+For approximately 1500 vocabulary words, investigate an efficient way to generate a weighted semantic graph.
+
+Possible methods:
+- Local semantic models and embeddings.
+- WordNet-like lexical resources.
+- Morphological relationships.
+- Collocation databases.
+- Existing text contexts from the reading library.
+
+Do not invent semantic connections just to make the constellation look populated.
+
+Distinguish between verified relationships and weaker inferred associations.
+
+If an external API would substantially improve the result, explain the options before introducing recurring costs or exposing API credentials.
+
+### Levels and navigation
+
+Vocabulary levels should exist as spatial depth or progression, not as thematic categories.
+
+Navigation between levels must be immersive and easy to discover.
+
+Do not hide level selection in obscure conventional tabs.
+
+Consider spatial navigation, subtle floating controls, orbital selectors or depth-based transitions.
+
+Known vocabulary should have a meaningful presence in the universe.
+
+### Label collision prevention
+
+This is a non-negotiable requirement.
+
+No words should overlap.
+
+Implement:
+- Projection-aware label placement.
+- Dynamic visibility based on zoom.
+- Priority for selected and nearby words.
+- Collision detection.
+- Smooth label transitions.
+
+At distant zoom levels, display only important words and constellation structures. Reveal more labels as the user approaches.
+
+The result should remain readable with 1500 words.
+
+## 5. Reading experience
+
+The reader is another central feature.
+
+Every individual word is clickable.
+
+The reading experience should be exceptionally tactile and interactive.
+
+### Typography interactions
+
+When the mouse approaches the text:
+
+- Letters should subtly bulge and move.
+- Their reaction should depend on distance from the cursor.
+- The effect should extend into spaces between words.
+- Even movement across empty areas should create subtle environmental feedback.
+- The background may react gently to cursor movement.
+
+The animation must not destroy readability.
+
+My previous implementation had excessive letter separation and too much vertical movement.
+
+Avoid this.
+
+The desired effect is a soft, organic deformation, not letters flying away from one another.
+
+### Vocabulary colours
+
+Use visually distinct states:
+
+- New: very light, clear cyan/blue, with a subtle blue glow.
+- Learning: warm orange or amber.
+- Known: clearly green, but not toxic neon or overly dark green.
+- Ignored: subdued neutral colour.
+
+New words should immediately look new.
+
+Known words should feel familiar, stable and mastered.
+
+When a word is clicked and selected, do not add an unnecessary underline if the selection already has a visible background or glow.
+
+### Cursor interaction
+
+Avoid excessive animation.
+
+The user should feel that the environment responds to them continuously, but reading must remain comfortable.
+
+Keep the text layout stable. Never animate letter spacing or positioning in a way that causes paragraphs to reflow.
+
+## 6. Vocabulary popover
+
+The current vocabulary popup is visually unattractive and disrupts immersion.
+
+Redesign it completely.
+
+Requirements:
+
+- Compact.
+- Adaptive size.
+- Organic shape.
+- Minimal or no visible border.
+- Subtle lighting.
+- Consistent with the cosmic environment.
+- Positioned intelligently near the selected word.
+- Does not obscure too much text.
+
+Prefer a circular mastery indicator instead of the existing large slider.
+
+The popup should still support the existing functionality:
+- Vocabulary item.
+- Translation.
+- Pronunciation.
+- Notes.
+- Related word forms.
+- Mastery rating.
+- Save/update actions.
+
+The popup should expand only when additional information is required.
+
+## 7. Flashcards
+
+Flashcards should not necessarily look like conventional cards.
+
+Think of floating, organic text forms surrounded by animated blobs.
+
+The word itself should be the main object.
+
+### Reveal animation
+
+The reveal interaction should feel spectacular.
+
+Ideas:
+- A concentrated burst of light.
+- A controlled flame-like animation.
+- A luminous wave.
+- A brief supernova effect.
+- A wave of light passing across the word.
+- Organic transitions between the front and back.
+
+Avoid a simple CSS rotation of a rectangular card as the primary experience.
+
+### Mastery slider
+
+Redesign the existing mastery slider.
+
+I want something inspired by:
+- Wavelengths.
+- Aurora borealis.
+- Light spectra.
+- Fluid colour transitions.
+
+The visual should respond to the pointer while maintaining a clear numerical or categorical mastery value.
+
+Use the same interaction philosophy as the reader: subtle, tactile and responsive.
+
+Preserve the existing SM-2 algorithm and rating semantics.
+
+Do not change spaced-repetition scheduling just to accommodate a visual redesign.
+
+## 8. Buttons and microinteractions
+
+Buttons should be enjoyable to interact with.
+
+Possible effects:
+- Elastic response.
+- Light bursts.
+- Subtle floating.
+- Orbital movement.
+- Magnetic cursor attraction.
+- Organic ripple.
+
+However, interactions must be controlled.
+
+A particularly important bug appeared in the previous version:
+
+The top navigation buttons briefly enlarged, causing the layout to change and sometimes switching the window into an unexpected scrollable state.
+
+Do not repeat this.
+
+Hover and click effects must not cause layout shifts, resize navigation containers or create unexpected overflow.
+
+Use transforms and visual effects that do not alter surrounding layout geometry.
+
+## 9. Branding
+
+The application's name is **językarium**.
+
+The logo should contain a fox.
+
+The word `arium` should NOT be green.
+
+Use a coherent light blue, cyan or other suitable cosmic accent.
+
+Add the subtitle:
+
+**języteka**
+
+The fox should become part of the visual identity, not merely an arbitrary emoji.
+
+## 10. Performance and implementation constraints
+
+I want excellent visual quality without unnecessarily consuming resources.
+
+There may be up to 1500 vocabulary items.
+
+Performance requirements:
+
+- Do not animate 1500 independent DOM elements continuously.
+- Use instanced objects or shared geometries where appropriate.
+- Use GPU rendering efficiently.
+- Cache graph data and word positions.
+- Avoid expensive computations on every mouse movement.
+- Throttle or requestAnimationFrame-schedule pointer updates.
+- Avoid unnecessary React-style state updates or DOM rebuilding.
+- Pause or reduce animation when the tab is inactive.
+- Respect reduced-motion preferences.
+- Use progressive detail based on camera distance.
+
+Avoid unnecessary API requests.
+
+Semantic data should preferably be generated once and cached.
+
+Never expose private API keys in client-side JavaScript.
+
+## 11. Preserve existing functionality
+
+This is critical.
+
+The project is a working language-learning application, not just a visual prototype.
+
+Do not break:
+
+- Firebase authentication.
+- User accounts.
+- Firestore data.
+- Existing data schema.
+- Vocabulary states.
+- Word translations.
+- Reading library.
+- Text editing.
+- Text-to-speech.
+- Vocabulary management.
+- Import/export.
+- Flashcard creation.
+- SM-2 review scheduling.
+- Progress synchronisation.
+
+Prefer refactoring presentation layers while maintaining existing business logic.
+
+Do not replace working functionality with decorative mockups.
+
+Do not overwrite the original `index.html` before a new version has been tested.
+
+Keep a backup and produce a separate, working deliverable.
+
+## 12. Design priorities
+
+Work in this order:
+
+**Priority 1 — 3D language atlas**
+- Actual 3D environment.
+- Words as stars.
+- Natural semantic graph.
+- Collision-free labels.
+- Immersive level navigation.
+- Smooth controls.
+
+**Priority 2 — Reader**
+- Organic typography.
+- Cursor proximity interaction.
+- Vocabulary colour states.
+- Immersive compact popup.
+
+**Priority 3 — Flashcards**
+- Organic blobs instead of conventional cards.
+- Spectacular reveal animation.
+- Aurora-inspired mastery control.
+
+**Priority 4 — Overall application**
+- Fox branding.
+- Consistent cosmic visual identity.
+- Navigation.
+- Small interaction details.
+- Background atmosphere.
+
+Do not attempt to implement every animation at once. Establish a coherent design system first.
+
+## 13. Quality criteria
+
+Before considering the project finished, verify:
+
+1. All 1500 words can be represented without overwhelming the screen.
+2. Words do not overlap.
+3. Semantic connections make sense.
+4. Mouse navigation feels smooth.
+5. The atlas works at different zoom levels.
+6. The reader remains comfortable for extended reading.
+7. All words remain clickable.
+8. The popup preserves all existing operations.
+9. Flashcards still follow the original SM-2 behaviour.
+10. Firebase data remains intact.
+11. The application does not create unnecessary CPU/GPU load.
+12. The interface does not suffer from unexpected layout shifts.
+
+## 14. How to work
+
+First inspect the supplied HTML files and screenshots.
+
+Then:
+1. Map the existing architecture.
+2. Identify existing functionality that must be preserved.
+3. Identify the main sources of rendering and interaction complexity.
+4. Propose a technical architecture.
+5. Build the 3D atlas as a separate testable component.
+6. Integrate it into the application.
+7. Redesign the reader and flashcards.
+8. Test the complete application.
+9. Deliver the updated HTML and any additional local assets required.
+
+Be critical of your own design.
+
+Do not interpret "more animations" as "more visual noise".
+
+The desired result is an elegant, immersive language universe in which every interaction feels intentional.
+
+**The core philosophy: language is not a list of words to memorise. It is a universe to explore.**
